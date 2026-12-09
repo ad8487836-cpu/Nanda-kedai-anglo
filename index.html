@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4c21b">
+<meta name="description" content="Kedai Anglo – Citarasa Nusantara. Informasi kedai, menu, lokasi, kontak, dan sistem kasir.">
+<title>Kedai Anglo – Citarasa Nusantara</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./style.css">
+
+<style>
+/* MENU KEDAI ANGLO */
+.menu-section {
+  padding: 75px 0;
+  background: #fff;
+}
+
+.menu-section .wrap {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.menu-section .section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.menu-section .section-title {
+  font-size: 36px;
+  color: #222;
+  margin: 10px 0;
+}
+
+.menu-section .section-lead {
+  color: #777;
+}
+
+.menu-tools input {
+  padding: 13px 18px;
+  width: 250px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+}
+
+.menu-section .filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.menu-section .filter {
+  padding: 11px 23px;
+  border: none;
+  border-radius: 25px;
+  background: #f2f2f2;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.menu-section .filter.active,
+.menu-section .filter:hover {
+  background: #f4c21b;
+  color: #222;
+}
+
+.menu-section .menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.menu-section .menu-card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.menu-section .menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px #00000015;
+}
+
+.menu-section .menu-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-section .menu-info {
+  padding: 17px;
+}
+
+.menu-section .menu-info small {
+  display: inline-block;
+  background: #fff3c4;
+  color: #806000;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.menu-section .menu-info h3 {
+  font-size: 16px;
+  color: #222;
+  margin: 12px 0;
+  min-height: 40px;
+}
+
+.menu-section .price {
+  color: #a17b00;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.menu-section .menu-empty {
+  color: #777;
+  padding: 25px;
+  text-align: center;
+}
+
+@media(max-width:900px) {
+  .menu-section .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .menu-section .section-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-tools input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .menu-section .section-title {
+    font-size: 29px;
+  }
+
+  .menu-section .menu-grid {
+    gap: 12px;
+  }
+
+  .menu-section .menu-card img {
+    height: 125px;
+  }
+
+  .menu-section .menu-info {
+    padding: 12px;
+  }
+
+  .menu-section .menu-info h3 {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+<div class="nav-wrap">
+<a class="brand" href="#tentang">
+<img src="./Gambar/icon.jpeg" alt="Logo Kedai Anglo">
+<span><strong>Kedai Anglo</strong><small>CITARASA NUSANTARA</small></span>
+</a>
+<button class="nav-toggle" id="navToggle">Menu ☰</button>
+<nav class="nav" id="mainNav">
+<a href="#tentang" class="active">Tentang</a>
+<a href="#menu">Menu</a>
+<a href="#lokasi">Lokasi</a>
+<a href="#kontak">Kontak</a>
+<a href="#kasir">Kasir</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="tentang">
+<div class="wrap hero-grid">
+<div>
+<span class="eyebrow">Selamat datang di Kedai Anglo</span>
+<h1>Rasa Nusantara,<br><span>Hangat di Setiap Sajian.</span></h1>
+<p class="hero-copy">
+Kedai Anglo – Citarasa Nusantara menghadirkan pilihan hidangan dan minuman untuk menemani waktu makan serta berkumpul. Temukan sajian nasi, aneka rice bowl, olahan ayam, camilan, dan minuman dalam suasana yang nyaman.
+</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#menu">Jelajahi Menu</a>
+<a class="btn btn-outline" href="#lokasi">Lihat Lokasi</a>
+</div>
+</div>
+<div class="hero-image">
+<img src="./Gambar/saus-inggris.jpeg" alt="Rice bowl ayam">
+</div>
+</div>
+</section>
+
+<section class="highlights">
+<div class="wrap highlight-grid">
+<article class="highlight">
+<b>Aneka Sajian</b>
+<p>Pilihan menu makanan dan minuman untuk beragam selera.</p>
+</article>
+<article class="highlight">
+<b>Citarasa Nusantara</b>
+<p>Terinspirasi dari sajian rumahan dan olahan bercita rasa Indonesia.</p>
+</article>
+<article class="highlight">
+<b>Selamat Menikmati</b>
+<p>Nikmati hidangan bersama keluarga dan teman.</p>
+</article>
+</div>
+</section>
+
+<section class="about">
+<div class="wrap about-grid">
+<div class="about-logo">
+<img src="./Gambar/logo-kedai.jpeg" alt="Logo Kedai Anglo">
+</div>
+<div>
+<span class="eyebrow">Tentang kami</span>
+<h2 class="section-title">Mengenal Kedai Anglo</h2>
+<p>
+Kedai Anglo merupakan tempat kuliner di Pamekasan, Madura, Jawa Timur, dengan konsep sajian makanan dan minuman yang dekat dengan selera Nusantara. Beragam pilihan menu disiapkan untuk menemani waktu makan, bersantai, maupun berkumpul bersama keluarga dan teman.
+</p>
+<p>
+Melalui pilihan nasi, rice bowl dengan aneka olahan ayam, camilan, serta minuman segar, Kedai Anglo ingin memberikan pengalaman bersantap yang praktis dan menyenangkan.
+</p>
+<div class="about-points"></div>
+</div>
+</div>
+</section>
+
+<!-- MENU KEDAI ANGLO -->
+<section class="menu-section" id="menu">
+<div class="wrap">
+
+<div class="section-head">
+<div>
+<span class="eyebrow">Pilihan sajian</span>
+<h2 class="section-title">Menu Kedai Anglo</h2>
+<p class="section-lead">
+Nikmati berbagai pilihan makanan dan minuman
+dengan cita rasa khas Kedai Anglo.
+</p>
+</div>
+
+<div class="menu-tools">
+<input id="menuSearch" type="search" placeholder="Cari menu...">
+</div>
+</div>
+
+<div class="filters" id="menuFilters">
+<button class="filter active" data-filter="Semua">Semua</button>
+<button class="filter" data-filter="Makanan">Makanan</button>
+<button class="filter" data-filter="Minuman">Minuman</button>
+</div>
+
+<div class="menu-grid" id="menuGrid">
+
+<article class="menu-card" data-category="Makanan">
+<img src="./Gambar/ayam-geprek.jpeg" alt="Nasi Ayam Geprek">
+<div class="menu-info">
+<small>MAKANAN</small>
+<h3>Nasi Ayam Geprek</h3>
+<span class="price">Rp25.000</span>
+</div>
+</article>
+
+<article class="menu-card" data-category="Makanan">
+<img src="./Gambar/ayam-jamur.jpeg" alt="Nasi Siram Ayam Jamur">
+<div class="menu-info">
+<small>MAKANAN</small>
+<h3>Nasi Siram Ayam Jamur</h3>
+<span class="price">Rp30.000</span>
+</div>
+</article>
+
+<article class="menu-card" data-category="Makanan">
+<img src="./Gambar/ayam-asam-manis.jpeg" alt="Rice Bowl Ayam Asam Manis">
+<div class="menu-info">
+<small>MAKANAN</small>
+<h3>Rice Bowl Ayam Asam Manis</h3>
+<span class="price">Rp28.000</span>
+</div>
+</article>
+
+<article class="menu-card" data-category="Makanan">
+<img src="./Gambar/ayam-cabe-garam.jpeg" alt="Rice Bowl Ayam Cabe Garam">
+<div class="menu-info">
+<small>MAKANAN</small>
+<h3>Rice Bowl Ayam Cabe Garam</h3>
+<span class="price">Rp30.000</span>
+</div>
+</article>
+
+<article class="menu-card" data-category="Makanan">
+<img src="./Gambar/ayam-lada-hitam.jpeg" alt="Rice Bowl Ayam Lada Hitam">
+<div class="menu-info">
+<small>MAKANAN</small>
+<h3>Rice Bowl Ayam Lada Hitam</h3>
+<span class="price">Rp30.000</span>
+</div>
+</article>
+
+<article class="menu-card" data-category="Makanan">
+<img src="./Gambar/sambal-bawang.jpeg" alt="Rice Bowl Sambal Bawang">
+<div class="menu-info">
+<small>MAKANAN</small>
+<h3>Rice Bowl Sambal Bawang</h3>
+<span class="price">Rp27.000</span>
+</div>
+</article>
+
+<article class="menu-card" data-category="Makanan">
+<img src="./Gambar/saus-inggris.jpeg" alt="Rice Bowl Saus Inggris">
+<div class="menu-info">
+<small>MAKANAN</small>
+<h3>Rice Bowl Saus Inggris</h3>
+<span class="price">Rp32.000</span>
+</div>
+</article>
+
+<article class="menu-card" data-category="Minuman">
+<img src="./Gambar/es-teh.jpeg" alt="Es Teh">
+<div class="menu-info">
+<small>MINUMAN</small>
+<h3>Es Teh</h3>
+<span class="price">Rp15.000</span>
+</div>
+</article>
+
+<article class="menu-card" data-category="Minuman">
+<img src="./Gambar/kopi-susu.jpeg" alt="Kopi Susu">
+<div class="menu-info">
+<small>MINUMAN</small>
+<h3>Kopi Susu</h3>
+<span class="price">Rp16.000</span>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="location" id="lokasi">
+<div class="wrap">
+<span class="eyebrow">Temukan kami</span>
+<h2 class="section-title">Lokasi Kedai Anglo</h2>
+<div class="location-grid">
+<div class="info-box">
+<h3>Kedai Anglo – Pamekasan</h3>
+<p>Lokasi pencarian Google Maps disiapkan berdasarkan nama Kedai Anglo di Pamekasan.</p>
+<a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=Kedai+Anglo+Pamekasan" target="_blank" rel="noopener">Buka petunjuk arah</a>
+</div>
+<iframe class="map-frame" title="Lokasi Kedai Anglo" loading="lazy" src="https://www.google.com/maps?q=Kedai%20Anglo%20Pamekasan&output=embed"></iframe>
+</div>
+</div>
+</section>
+
+<section class="contact" id="kontak">
+<div class="wrap contact-grid">
+<div>
+<span class="eyebrow">Hubungi kami</span>
+<h2 class="section-title">Kontak Kedai Anglo</h2>
+<p>Informasi kontak resmi Kedai Anglo.</p>
+</div>
+<div class="contact-card">
+<h3>Informasi Kontak</h3>
+<p>Silakan lengkapi nomor telepon, WhatsApp, atau media sosial resmi Kedai Anglo.</p>
+</div>
+</div>
+</section>
+
+<section class="cashier-section" id="kasir">
+<div class="wrap">
+<span class="eyebrow">Transaksi</span>
+<h2 class="section-title">Sistem Kasir Kedai Anglo</h2>
+<p class="section-lead">Pilih menu, atur jumlah pesanan, masukkan pembayaran, lalu cetak nota.</p>
+
+<div class="cashier-layout">
+<section class="panel">
+<h3>Pilih Menu</h3>
+<div class="cashier-tools">
+<input id="cashierSearch" type="search" placeholder="Cari menu untuk kasir...">
+</div>
+<div class="cashier-grid" id="cashierProducts"></div>
+</section>
+
+<section class="panel">
+<div class="cart-title">
+<h3>Keranjang Pesanan</h3>
+<span class="muted" id="itemCount">0 item</span>
+</div>
+
+<label for="orderName">Nama / nomor meja (opsional)</label>
+<input id="orderName" placeholder="Contoh: Meja 2">
+
+<div id="cartItems" class="cart-items"></div>
+
+<div class="totals">
+<div class="total-line">
+<span>Subtotal</span>
+<strong id="subtotal">Rp0</strong>
+</div>
+<div class="total-line">
+<span>Diskon (Rp)</span>
+<input id="discount" type="number" min="0" value="0">
+</div>
+<div class="total-line grand">
+<span>Total</span>
+<span id="total">Rp0</span>
+</div>
+</div>
+
+<div class="payment">
+<div>
+<label for="paid">Uang diterima (Rp)</label>
+<input id="paid" type="number" min="0" placeholder="Nominal">
+</div>
+<div>
+<label for="change">Kembalian</label>
+<input id="change" value="Rp0" readonly>
+</div>
+</div>
+
+<div class="actions">
+<button class="btn btn-light" id="clearBtn">Kosongkan</button>
+<button class="btn btn-primary" id="payPrintBtn">Bayar dan Cetak Nota</button>
+</div>
+
+<details class="history">
+<summary>Riwayat transaksi tersimpan</summary>
+<div class="history-list" id="historyList">Belum ada transaksi.</div>
+</details>
+
+</section>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<b>Kedai Anglo – Citarasa Nusantara</b><br>
+Website informasi menu dan sistem kasir.
+</footer>
+
+<section id="receipt" aria-label="Nota cetak"></section>
+
+<script src="./script.js" defer></script>
+</body>
+</html>
